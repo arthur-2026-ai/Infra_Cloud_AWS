@@ -1,0 +1,34 @@
+# === Terraform ===
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+terraform.tfvars
+terraform.tfvars.json
+
+# === Variables d'environnement / Credentials ===
+**/*.env
+.env
+.env.*
+openrc.sh
+
+# === Fichiers temporaires / Logs ===
+**/*.log
+**/*.tmp
+**/*.bak
+**/*.old
+
+# === Fichiers swap d'éditeurs (Vim, VSCode, etc.) ===
+**/*.swp
+**/*.swo
+**/*.md.swp
+
+# === Dossiers des éditeurs ===
+.vscode/
+.idea/
+*.code-workspace
+
+# === Autres fichiers système ===
+.DS_Store
+Thumbs.db
