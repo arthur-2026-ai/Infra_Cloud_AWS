@@ -99,6 +99,15 @@ resource "local_file" "ansible_inventory" {
   filename = "${path.module}/../ansible/inventory.ini"
 }
 
+# modules network
+module "network" {
+  source        = "./modules/network"
+  project       = "openvpn_project"
+  vpc_cidr      = "10.0.0.0/16"
+  public_subnets = ["10.0.1.0/24", "10.0.2.0/24"]
+  azs           = ["us-east-1a", "us-east-1b"]
+}
+
 resource "null_resource" "provision_openvpn" {
   depends_on = [local_file.ansible_inventory]
 

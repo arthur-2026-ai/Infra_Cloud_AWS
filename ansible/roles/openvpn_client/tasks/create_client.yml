@@ -1,3 +1,14 @@
+- name: Définir un message d'accueil personnalisé
+  copy:
+    dest: /etc/motd
+    content: |
+      ##################################################
+      #   Bienvenue sur le serveur OpenVPN 🚀          #
+      #   Date : {{ ansible_date_time.date }}          #
+      #   Hostname : {{ ansible_hostname }}            #
+      #   IP : {{ ansible_default_ipv4.address }}      #
+      ##################################################
+  become: true
 
 - name: "{{ item }} - client certificate key already exists"
   ansible.builtin.stat:

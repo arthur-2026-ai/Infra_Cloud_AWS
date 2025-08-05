@@ -1,0 +1,33 @@
+- name: Installer UFW
+  apt:
+    name: ufw
+    state: present
+    update_cache: yes
+
+- name: Autoriser SSH
+  ufw:
+    rule: allow
+    name: OpenSSH
+
+- name: Autoriser HTTP
+  ufw:
+    rule: allow
+    port: "80"
+    proto: tcp
+
+- name: Autoriser HTTPS
+  ufw:
+    rule: allow
+    port: "443"
+    proto: tcp
+
+- name: Autoriser OpenVPN
+  ufw:
+    rule: allow
+    port: "1194"
+    proto: udp
+
+- name: Activer UFW
+  ufw:
+    state: enabled
+    policy: deny

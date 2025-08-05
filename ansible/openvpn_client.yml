@@ -1,4 +1,4 @@
-- name: install openvpn
+- name: install client OpenVPN
   hosts: openvpn
   become: true
   roles:

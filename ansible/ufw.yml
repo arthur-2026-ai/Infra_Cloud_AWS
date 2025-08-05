@@ -1,0 +1,6 @@
+- name: install firewall UFW
+  hosts: openvpn
+  become: true
+  roles:
+    - firewall_ufw
+  
